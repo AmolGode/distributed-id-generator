@@ -1,0 +1,59 @@
+services:
+
+  # ── Go ID Service ──────────────────────────────────
+  id-service:
+    build: ./id-service
+    ports:
+      - "50051:50051"   # gRPC
+      - "9091:9091"     # Prometheus metrics
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  # ── Django Payment Service ─────────────────────────
+  payment-service:
+    build: ./payment-service
+    ports:
+      - "8000:8000"     # REST API
+    environment:
+      - ID_SERVICE_HOST=id-service:50051
+    depends_on:
+      - id-service
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  # ── Prometheus ─────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  # ── Grafana ────────────────────────────────────────
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_PROVISIONING_PATH=/etc/grafana/provisioning
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+    depends_on:
+      - prometheus
+    networks:
+      - app-network
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  grafana-data:
