@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login — Payment Service</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; background: #f4f4f5; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    .card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.1); width: 100%; max-width: 360px; }
+    h1 { font-size: 1.4rem; margin-bottom: 1.5rem; color: #111; }
+    label { display: block; font-size: .85rem; color: #555; margin-bottom: .25rem; }
+    input { width: 100%; padding: .6rem .8rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem; margin-bottom: 1rem; }
+    input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.15); }
+    button { width: 100%; padding: .7rem; background: #6366f1; color: white; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+    button:hover { background: #4f46e5; }
+    .error { color: #dc2626; font-size: .85rem; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Payment Service Login</h1>
+    <form method="post">
+      {% csrf_token %}
+      {% if form.errors %}
+        <p class="error">Invalid username or password.</p>
+      {% endif %}
+      <label for="id_username">Username</label>
+      <input id="id_username" name="username" type="text" autofocus required>
+      <label for="id_password">Password</label>
+      <input id="id_password" name="password" type="password" required>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit">Sign in</button>
+    </form>
+  </div>
+</body>
+</html>
