@@ -1,0 +1,28 @@
+teaching_plan/
+.claude/
+unique-id-gen-pan/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+*.egg-info/
+db.sqlite3
+.env
+
+# Go
+id-service/id-service
+order-service/order-service
+
+# Node
+node_modules/
+e2e/test-results/
+e2e/playwright-report/
+
+# Certs (never commit private keys)
+*.key
+
+# OS
+.DS_Store
