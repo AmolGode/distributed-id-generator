@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package id;
+
+option go_package = "github.com/amolgode/id-service/idpb";
+
+message GenerateIDRequest {
+  string service_name = 1;  // which service is asking (e.g. "payment")
+}
+
+message GenerateIDResponse {
+  string id = 1;            // the generated Snowflake ID
+  int64  generated_at = 2;  // unix timestamp when generated
+}
+
+service IDService {
+  rpc GenerateID (GenerateIDRequest) returns (GenerateIDResponse);
+}

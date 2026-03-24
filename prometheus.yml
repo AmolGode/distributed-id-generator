@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 5s        # collect metrics every 5 seconds
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: "id-service"
+    static_configs:
+      - targets: ["id-service:9091"]
+
+  - job_name: "payment-service"
+    static_configs:
+      - targets: ["payment-service:8000"]
